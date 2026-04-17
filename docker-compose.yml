@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres-db-tickets
+    restart: always
+
+    environment:
+      POSTGRES_DB: myticketsapp
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data_tickets_app:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myuser -d myapp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data_tickets_app:
+
+#secrets:
+#  db_secret:
+#    environment: "POSTGRES_DB"
+#  user_secret:
+#    environment: "POSTGRES_USER"
+#  pwd_secret:
+#    environment: "POSTGRES_PASSWORD"
