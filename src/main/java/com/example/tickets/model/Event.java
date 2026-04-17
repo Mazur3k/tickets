@@ -8,7 +8,7 @@ import jakarta.persistence.Table;
 import java.util.UUID;
 
 @Entity
-@Table(name = "events")
+@Table(name = "Events")
 public class Event {
     @Id
     @GeneratedValue

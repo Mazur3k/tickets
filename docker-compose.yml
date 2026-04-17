@@ -7,16 +7,17 @@ services:
     environment:
       POSTGRES_DB: myticketsapp
       POSTGRES_USER: myuser
-      POSTGRES_PASSWORD: mypassword
+      POSTGRES_PASSWORD: mypasswordcker
 
     ports:
       - "5433:5432"
 
     volumes:
       - postgres_data_tickets_app:/var/lib/postgresql/data
+      - ./docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
 
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U myuser -d myapp"]
+      test: ["CMD-SHELL", "pg_isready -U myuser -d myticketsapp"]
       interval: 10s
       timeout: 5s
       retries: 5
